@@ -360,8 +360,8 @@
             document.getElementById('reserve-note').style.display = isReserve ? 'block' : 'none';
         }
 
-        // الجيميل اللي الطلبات بتوصل عليه (عن طريق formsubmit.co)
-        const ORDERS_EMAIL = "mahmodmahmod1234576@gmail.com";
+        // حط هنا الـ Access Key اللي هيوصلك على الجيميل من web3forms.com
+        const WEB3FORMS_KEY = "27745fbc-7182-40e6-84bc-b28b8b7ba86e";
         const WHATSAPP_NUMBER = "201017229055";
 
         // بيبعت الطلب على الجيميل، ويرجع true لو وصل
@@ -369,21 +369,20 @@
             const controller = new AbortController();
             const timer = setTimeout(() => controller.abort(), 8000);
             try {
-                const res = await fetch(`https://formsubmit.co/ajax/${ORDERS_EMAIL}`, {
+                const res = await fetch('https://api.web3forms.com/submit', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
                     body: JSON.stringify({
-                        _subject: `طلب جديد من ${customerName} - Epic Tech`,
-                        _template: 'box',
-                        _captcha: 'false',
-                        name: customerName,
+                        access_key: WEB3FORMS_KEY,
+                        subject: `طلب جديد من ${customerName} - Epic Tech`,
+                        from_name: 'Epic Tech Store',
                         message: text
                     }),
                     keepalive: true,
                     signal: controller.signal
                 });
                 const data = await res.json();
-                return String(data.success) === 'true';
+                return data.success === true;
             } catch (e) {
                 console.error('Email error:', e);
                 return false;
